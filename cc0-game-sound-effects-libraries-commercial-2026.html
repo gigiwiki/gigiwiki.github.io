@@ -18,6 +18,9 @@
     code { background: #f3f4f6; padding: 2px 5px; border-radius: 4px; font-size: 0.87em; }
     pre { background: #111827; color: #f9fafb; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
     pre code { background: transparent; padding: 0; color: inherit; }
+    figure { margin: 22px 0; text-align: center; }
+    figure img { max-width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: #6b7280; margin-top: 8px; }
     a { color: #1d4ed8; }
     ul, ol { padding-left: 22px; }
     li { margin-bottom: 6px; }
@@ -120,6 +123,11 @@
   </ol>
   <p>SFXMint addresses all three at the download layer. Every library item publishes measured duration, <code>audible_ms</code>, integrated LUFS loudness, and acoustic envelope metrics. Appending <code>?trim=1</code> strips dead silence cleanly before download, and exporting lossless WAV or OGG eliminates MP3 loop-boundary clicks. As a practical rule across engines, keep short one-shot cues (UI clicks, hits, footsteps under 3 seconds) as uncompressed WAV or low-latency PCM in memory, and store longer ambience beds or music loops as 48 kHz OGG Vorbis with streaming enabled.</p>
 
+  <figure>
+    <img src="./assets/sfxmint-cc0-search.png" alt="SFXMint CC0 sound effects search results showing waveform previews, duration metadata, and direct download options" />
+    <figcaption>Figure 1: SFXMint CC0 library search interface with instant waveform previews and measured acoustic metadata before downloading WAV, MP3, or OGG files.</figcaption>
+  </figure>
+
   <h2>4. Practical Engine and Coding-Agent Integration Recipes</h2>
 
   <h3>Connecting SFXMint MCP to Claude Code, Cursor, or Codex</h3>
@@ -135,6 +143,11 @@
 }</code></pre>
   <p>If your environment requires local stdio execution, run the npm package directly:</p>
 <pre><code>claude mcp add sfxmint -- npx -y sfxmint mcp</code></pre>
+
+  <figure>
+    <img src="./assets/sfxmint-mcp-platformer-set.png" alt="SFXMint MCP server returning a curated CC0 platformer game sound set inside an AI coding agent session" />
+    <figcaption>Figure 2: Real coding-agent MCP session pulling a curated CC0 platformer sound set from SFXMint with direct role mappings and permanent asset URLs.</figcaption>
+  </figure>
 
   <h3>Preventing Repetitive Footsteps in Godot 4</h3>
   <p>Playing one identical footstep WAV fifty times per minute sounds mechanical. Pull three to five close variations from a matched category (such as concrete or wood footsteps), import them into <code>res://audio/sfx/</code> as trimmed WAV files, and assign them to an <code>AudioStreamRandomizer</code> resource:</p>
